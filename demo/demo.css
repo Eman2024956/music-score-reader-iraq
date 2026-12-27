@@ -1,0 +1,2392 @@
+p {
+  margin: 0px 8px 8px 8px;
+}
+:root{
+  --port-collapsible-fontsize: 1.2em;
+  --settings-margin: 0.7em;
+  --theme-color-dark: #d25701;
+  --theme-color-medium:#ffeee2;
+  --theme-color-light: #fdf6f2;
+  --theme-color-very-light: #fffefe;
+  --theme-color-focus: #faddc9;
+  --controls-border-color: #d25701;
+  --thick-border-size: 2px;
+  --desktop-font-size:1.5vh;
+  --desktop-divControls-width:360px;
+}
+.portraitCollapsible{
+  display: none;
+}
+.show-on-portrait{
+  display: none;
+}
+/* the select widths are not used for some reason, even if we don't set the style in index.html */
+select {
+  width: 100px;
+  margin: 2px 8px 8px 8px;
+}
+
+#selectSample {
+  width: 320px;
+}
+
+#selectBounding {
+  width: 80%;
+}
+
+.ui.input{
+  border-color: var(--theme-color-dark);
+}
+.ui.action.input:not([class*="left action"]) > input {
+  border-color: var(--theme-color-dark);
+  border-right: 1px solid var(--theme-color-dark) !important;
+  border-radius: 5px !important;
+  color: var(--theme-color-dark);
+}
+.ui.vertical.buttons .button:first-child {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  border-left:1px solid var(--theme-color-dark);
+}
+
+.button:last-child {
+  margin-bottom: 0px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  border-top-left-radius: 5px;
+}
+.ui.buttons > .ui.button:not(.basic):not(.inverted):active, .ui.buttons:not(.basic):not(.inverted) > .button:active, .ui.action.input > .button:focus, .button:active, .ui.action.input > .button:active{
+  color: var(--theme-color-dark);
+  background-color: var(--theme-color-focus);
+  accent-color: var(--theme-color-focus);
+}
+.ui.animated.button .hidden.content{
+  margin: 0px;
+}
+.ui.button{
+  color: var(--theme-color-dark);
+  background-color: var(--theme-color-medium);
+  border: 1px solid var(--theme-color-dark);
+  margin: 1px;
+  border-radius: 5px;
+}
+.ui.toggle.checkbox {
+  accent-color: var(--theme-color-dark);
+}
+.ui.toggle.checkbox input:checked ~ label {
+  color: var(--theme-color-dark) !important;
+}
+.ui.toggle.checkbox input:focus, .ui.checkbox input[type="checkbox"]:focus, [type="checkbox"]:focus, input:focus, .ui.toggle.checkbox:focus, .ui.list > .item:focus, .ui.list:focus, .ui.checkbox:focus, Element:focus{
+  color: var(--theme-color-dark);
+  background-color: var(--theme-color-focus);
+  accent-color: var(--theme-color-focus);
+  caret-color: var(--theme-color-dark);
+  lighting-color: var(--theme-color-dark);
+  text-decoration-color: var(--theme-color-dark);
+  -moz-text-decoration-color: var(--theme-color-dark);
+}
+
+.portraitCollapsible{
+  margin-top: 8px;
+  margin-left: -4px;
+  font-weight: 550;
+  background-color: transparent;
+  color: var(--theme-color-dark);
+  cursor: pointer;
+  width: fit-content;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: var(--port-collapsible-fontsize);
+
+}
+.collapsibleContent{
+  padding: 5px 5px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+#last-adv-setting{
+  order:1;
+}
+
+/* Music Braille options (optional, niche feature): collapsed-by-default <details> section.
+   order:2 keeps it at the very bottom of the panel -- below #last-adv-setting (order:1) -- in both
+   the portrait and desktop flex layouts, so it takes over the panel-terminating bottom border that
+   used to sit on #last-adv-setting (portrait only; on desktop the #advancedSettings border remains
+   the visual end of the panel, see the border-width:0 override in the desktop media query). */
+#brailleOptionsColumn{
+  order: 2;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--theme-color-dark);
+  border-radius: 0px 0px 5px 5px;
+}
+#brailleOptionsSummary{
+  cursor: pointer;
+  color: var(--theme-color-dark); /* also colors the disclosure triangle (::marker inherits) */
+  margin-top: 8px;
+}
+#brailleOptionsSummary h3.ui.header{
+  display: inline-block; /* keep the heading on one line with the disclosure triangle */
+  vertical-align: middle;
+  margin: 0;
+  font-size: var(--port-collapsible-fontsize);
+  font-weight: 550;
+  color: var(--theme-color-dark);
+}
+
+.advanced-setting{
+  padding-left:0.45em;
+  background-color: var(--theme-color-light);
+  margin-right: 0.7em;
+  order:0;
+  display: block;
+  width: 100%;
+  margin-right: var(--settings-margin);
+  margin-left: var(--settings-margin);
+  border-right: var(--thick-border-size) solid var(--theme-color-dark);
+  border-left: var(--thick-border-size) solid var(--theme-color-dark);
+}
+
+#selectSampleContainer{
+  border-width: 20px;
+  margin:auto;
+  margin-bottom: 20px;
+  margin-top: 10px;
+  align-self: center;
+  background-color: var(--theme-color-light);
+  width: 95%;
+  align-content: center;
+  border: 2px solid var(--theme-color-dark);
+  border-radius: 5px 5px 0px 0px;
+  width:90%
+}
+#selectSampleTitle{
+  margin-top: 1px;
+  border-radius: 5px 5px 0px 0px;
+  background-color: var(--theme-color-medium);
+  text-align: center;
+  color: var(--theme-color-dark);
+}
+#selectSample{
+  text-align: center;
+  display:block;
+  margin:auto;
+  margin-bottom: 0.7em;
+  max-width: 95%; /* the base width is a fixed 320px -- don't let it overflow very narrow screens */
+  color: var(--theme-color-dark);
+  background-color: white;
+  border: 1px solid var(--theme-color-dark);
+  order:1;
+}
+/* "Open file..." button: picks a local MusicXML file via the native file dialog -- the
+   keyboard/screen-reader accessible alternative to drag&drop onto the page. */
+#open-file-btn{
+  display: block; /* a block button keeps its fit-content width, so margin:auto centers it like #selectSample */
+  margin: auto;
+  margin-bottom: 0.7em;
+  order: 2; /* desktop flex row only: after #selectSample (order:1); no effect in this block layout */
+}
+
+#zoomControlsButtons{
+
+  background-color: var(--theme-color-light);
+  order: 0;
+  border: 2px solid var(--theme-color-dark);
+  margin-top: 0px;
+  border-radius: 5px;
+}
+
+#zoom-in-btn{
+  display: inline;
+  order: 1;
+  border-radius: 0px 5px 5px 0px;
+  background-color: #ffe6d2;
+  border:transparent;
+}
+#zoom-str-portrait{
+  margin-left: 20px;
+  margin-right:20px;
+  align-self: center;
+  font-size: 15px;
+  font-weight: bolder;
+  order: 0;
+  color: var(--theme-color-dark);
+}  
+#zoom-out-btn{
+  display: inline;
+  order:-1;
+  border-radius: 5px 0px 0px 5px;
+  border:transparent;
+  background-color: #ffe6d2;
+}
+#print-pdf-btn{
+  order:1;
+  display:block;
+  width: fit-content;
+  color: var(--theme-color-dark);
+  background-color: var(--theme-color-medium);
+  border: 1px solid var(--theme-color-dark);
+}
+.search{
+  color:#d25701; 
+}
+
+.ui.selection.dropdown{
+  background-color: white;
+  border: 1px solid var(--theme-color-dark);
+  color: var(--theme-color-dark);
+}
+
+.ui.selection.dropdown:focus{
+  border: 1px solid var(--theme-color-dark);
+}
+.ui.toggle.checkbox label, .ui.toggle.checkbox .active{
+  color: var(--theme-color-dark);
+}
+.ui.toggle.checkbox.focus{
+  color: var(--theme-color-dark);
+}
+#transpose-btn{
+  margin-top: 5px;
+  border-radius: 5px;
+
+}
+.ui.button:hover{
+  height: fit-content;
+  background-color: var(--theme-color-focus);
+}
+
+/* mobile: no hover, no mouse, just touch */
+@media (hover: none) {
+  #divControls {
+    opacity: 0.95; /* see the other #divControls opacity settings: can't switch it on hover like with a mouse setup */
+  }
+}
+
+/* mobile portrait mode: change layout (responsive) to be less cluttered, remove some elements */
+/* general styling */
+@media (max-width: 500px){
+    .show-on-portrait{
+    display: block;
+  }
+  .hide-on-portrait{
+    display: none !important;    
+  }
+  #divControls {
+    position:relative;
+    
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  #advancedSettings{
+    width: 100%;
+  }
+.portraitCollapsible:after {
+    text-align: center;
+    content: ' ';
+    padding: 10px;
+    background: url('resources/arrow-right-s-fill.svg') 50% no-repeat ;
+    color: var(--theme-color-dark);
+    float: right;
+    margin-left: 3px;
+  }
+
+  #advanced-settings-btn{
+    transform: rotate(22.5deg);
+    margin-left: auto;
+    margin-right: var(--settings-margin);
+    width:fit-content;
+    display: block;
+    background: url('resources/settings-5-line.svg') 50% no-repeat ;
+    border:none;
+    float:right;
+    order:1;
+    background-color: transparent;
+    font-size: xx-large;
+    color: var(--theme-color-dark);
+    order:-1;
+    margin-bottom: 20px;
+  }
+  #advanced-settings-btn.active{
+    transform: rotate(0deg);
+    margin-bottom: 20px;
+  }
+  #header{
+    order:-2;
+    margin-top: 0%;
+  }
+  #versionDiv{
+    order:-1;
+  }
+  .portraitCollapsible.active:after {
+    content: ' ';
+    padding: 10px;
+    background: url('resources/arrow-down-s-fill.svg') 50% no-repeat ;
+    font-size: port-collapsible-fontsize;
+    float: right;
+    margin-left: 3px;
+  }
+  #zoomControls{
+    position:absolute;
+    z-index: 2;
+    left:50%;
+    transform: translateX(-50%);
+  }
+  #cursorControls{
+    margin-top: 5px;
+    border-top: var(--thick-border-size) solid var(--theme-color-dark);
+    border-radius: 5px 5px 0px 0px;  
+    order:-1;
+  }
+  .portraitCollapsible{
+    display: inline;
+  }
+}  
+
+/* PC and Ipad */
+@media only screen and (min-width: 768px){
+  .ui.fixed{
+    position: fixed !important;
+    z-index: 1;
+  }
+  #header{
+    background-color: white;
+    padding-bottom: 5px;
+    margin-bottom: -2px;
+    width: 100%;
+    z-index: 2;
+    margin-top: 0;
+    /* center the title over the score area (right of the controls sidebar), not the whole window.
+       left:0 pins the fixed bar to the viewport (without it, its static position is already shifted by
+       #topBar's padding, double-shifting the title). padding-left is removed when collapsed (below). */
+    left: 0;
+    box-sizing: border-box;
+    padding-left: var(--desktop-divControls-width);
+    transition: padding-left 0.4s ease;
+  }
+
+  /* reserve the sidebar's width for the top bar (sample selector, version) as well, so those center
+     over the score area like the title and the score itself. Removed when the sidebar is collapsed. */
+  #topBar{
+    padding-left: var(--desktop-divControls-width);
+    transition: padding-left 0.4s ease;
+  }
+  body.controls-collapsed #header,
+  body.controls-collapsed #topBar{
+    padding-left: 0;
+  }
+
+  #divControls{
+    background-color: var(--theme-color-very-light);
+    width: var(--desktop-divControls-width) !important;
+    margin-right: auto;
+    font-size: var(--desktop-font-size);
+    border-top: var(--controls-border-color) solid var(--thick-border-size);
+    border-right: var(--controls-border-color) solid var(--thick-border-size);
+    display:block;
+    padding-bottom: 10%;
+    left: 0;
+    top: 79px;
+    /* max-height (not height) so the panel sizes to its content: the vertical scrollbar only appears
+       when the controls are taller than the viewport, not always. (A fixed height combined with the
+       inner #advancedSettings min-height:98% forced a permanent overflow.) */
+    max-height: calc(100vh - 79px);
+    overflow-y: auto;
+    /* explicit overflow-x: hidden -- otherwise overflow-y:auto promotes the default overflow-x:visible to
+       'auto', which shows an (ugly) horizontal scrollbar on the slightest overflow (e.g. wide OS scrollbar). */
+    overflow-x: hidden;
+    /* solid sidebar that reserves space (see #osmdCanvasDiv margin-left), not a translucent overlay.
+       was: opacity 0.5 with an opacity 0.95 :hover (looked like a glitch, and hover doesn't work on touch). */
+    transition: transform 0.4s ease;
+  }
+
+  /* reserve space for the solid sidebar so it doesn't cover the score (desktop only) */
+  #osmdCanvasDiv{
+    margin-left: var(--desktop-divControls-width);
+  }
+
+  /* same reservation for the braille output (a body-level sibling below the score), so the solid
+     sidebar doesn't cover it. Unlike the score this needs no JS/re-render -- the braille is plain
+     text -- so the collapsed override is pure CSS. The transition keeps it in sync with the 0.4s
+     sidebar slide. */
+  #brailleContainer{
+    margin-left: var(--desktop-divControls-width);
+    transition: margin-left 0.4s ease;
+  }
+  body.controls-collapsed #brailleContainer{
+    margin-left: 0;
+  }
+
+  /* and for the error row (also a body-level sibling), whose left part the sidebar covered otherwise */
+  #errorContainer{
+    margin-left: var(--desktop-divControls-width);
+    transition: margin-left 0.4s ease;
+  }
+  body.controls-collapsed #errorContainer{
+    margin-left: 0;
+  }
+
+  /* minimized: slide the sidebar (and its toggle button) off to the left. index.js then frees the
+     reserved width and re-renders once, when the slide finishes (collapse) / right away (expand). */
+  body.controls-collapsed #divControls{
+    transform: translateX(-100%);
+  }
+  body.controls-collapsed #slideControlsButton{
+    transform: translateX(calc(-1 * var(--desktop-divControls-width) + 1px));
+    background-image: url('resources/arrow-right-s-line.svg');
+  }
+
+  #slideControlsButton{
+    content: ' ';
+    background: url('resources/arrow-left-s-line.svg') 50% no-repeat var(--theme-color-light);
+    width:15px;
+    height: 30px;
+    margin-left: calc(var(--desktop-divControls-width) - 1px);
+    position: fixed;
+    order:1;
+    z-index: 2;
+    border: var(--controls-border-color) solid 1px;
+    top:79px;
+    transition: transform 0.4s ease;
+  }
+
+  #versionDiv{
+    order:-1;
+    margin-top: 80px;
+    align-self: center;
+    font-size: 0.8em;
+    font-style: italic;
+  }
+  #selectSampleContainer{
+    position: relative;
+    margin-top: 0px;
+    margin-bottom: 0;
+    /* compact pill sized to its content -- the old fixed width:50% + min-width:70% on the select
+       over-constrained the row, squishing the title onto three lines and pushing the button through
+       the border. Centered (margin:auto from the base rule) inside #topBar, which reserves the
+       sidebar width on the left, so the pill centers over the score area. On narrow windows the
+       row wraps inside the border instead of overflowing it. */
+    width: fit-content;
+    max-width: 95%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border-width: var(--thick-border-size);
+  }
+  #selectSampleTitle{
+    /* plain inline label on the pill background: the portrait header-bar background would show up
+       as a misaligned block inside the flex row, so it is removed here */
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    white-space: nowrap;
+    font-size: 1.3em;
+    flex-grow: 0;
+  }
+  #selectSample{
+    width: auto !important;
+    min-width: 0; /* allow shrinking below content width (the base/semantic min-widths would force overflow) */
+    max-width: 480px;
+    flex: 1 1 320px;
+    min-height: 3em;
+    margin: 0; /* cancel the portrait auto margins; spacing comes from the container gap */
+    border-width: var(--thick-border-size);
+    overflow: visible;
+  }
+  #open-file-btn{
+    margin: 0; /* cancel the portrait auto margins (they would swallow the flex row's free space) */
+    flex: none;
+    white-space: nowrap;
+    font-size: 1em; /* match the select's text size instead of the sidebar's vh-based button size */
+  }
+  #advancedSettings{
+    background-color: var(--theme-color-light);
+    /* was 20px each: too much inset, and it left less room for the controls (could cause a horizontal scrollbar) */
+    margin-left: 8px;
+    margin-right: 8px;
+    border-width: var(--thick-border-size);
+    height:fit-content;
+    margin-top: 10px;
+    border: var(--theme-color-dark) var(--thick-border-size) solid;
+    border-radius: 10px;
+    min-height: 98%;
+
+  }
+  .advanced-setting{
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 10px;
+    font-size: 0.8em;
+    border:0px;
+    background-color: transparent;
+  }
+  #zoomControls{
+    display: flex;
+    position:relative;
+    /* keep aligned with #advancedSettings (was 20px) */
+    margin-left: 8px;
+    margin-right: 8px;
+    order:-1;
+    width: 100%;
+    margin-top: 7.5px;
+  }
+  #zoomControlsButtons{
+  margin: auto;
+  margin-top: 5px;
+  }
+
+  .collapsibleContent{
+    font-size: var(--desktop-font-size);
+    padding-left: 4px;
+  }
+  #transposeInput{
+    max-width: 75% !important;
+    margin-right: -150px;
+  }
+  #transpose-btn{
+    border-radius: 0px 5px 5px 0px;
+    margin-top: 0;
+  }
+  #transpose{
+    border-radius: 5px 0px 0px 5px !important;
+    max-width: 30%;
+  }
+
+  #last-adv-setting{
+    border-width: 0px;
+  }
+  #brailleOptionsColumn{
+    border-width: 0px; /* like #last-adv-setting: on desktop the #advancedSettings border closes the panel */
+  }
+  #brailleOptionsSummary h3.ui.header{
+    font-size: var(--desktop-font-size); /* match the other section headers (the base rule uses the portrait size) */
+  }
+
+  h3.ui.header{
+    margin-top: 3px !important;
+    margin-left: -4px;
+    margin-bottom: 0px;
+    font-weight: 550;
+    background-color: transparent;
+    color: var(--theme-color-dark);
+    cursor: pointer;
+    width: fit-content;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: var(--desktop-font-size);
+  }
+  .ui.selection{
+    max-width:0.1em;
+    max-height: 0.001em;
+  }
+  .ui.input{
+    font-size: var(--desktop-font-size);
+    max-width: fit-content;
+    max-height: 6em;
+  }
+
+  .ui.button{
+    font-size: var(--desktop-font-size);
+  }
+  .ui.vertical.buttons .button {
+    font-size: var(--desktop-font-size);
+  }
+  .ui.checkbox{
+    font-size: var(--desktop-font-size);
+  }
+  select{
+    margin-left: 4px;
+  }
+}
+
+/*  Ipad only  */
+@media only screen and (min-width: 768px) and (hover: none){
+  #backend-select-div{
+    display:none !important;
+  }
+  #advancedSettings{
+    min-height: 90%;
+  }
+
+  #slideControlsButton{
+    top: 50%;
+    bottom: 50%;
+    width: 30px;
+    height: 60px;
+  }
+}
+
+
+#selection{
+  margin-top: 4px;
+}
+
+
+.bignum {
+  width: 1em;
+  text-align: center;
+  font-size: 4em;
+  color: white;
+  background-color: black;
+  padding: 0.3em;
+  border-right: 0.3em solid white;
+}
+
+#error-tr {
+  background-color: red;
+  text-align: center;
+}
+
+#error-td {
+  padding: 1em;
+  color: white;
+}
+
+table {
+    width: 100%;
+}
+
+/* (the old slide-left / slide-right keyframes were replaced by a CSS transform transition on
+   #divControls + #slideControlsButton, toggled via the body.controls-collapsed class; see index.js) */
+
+/* "Show classical score (above braille)" (Music Braille options) unchecked: hide the printed score and
+   show only the braille. visibility:hidden + height:0 instead of display:none, so the container
+   keeps its width -- OSMD can still render into it (hidden render for braille facsimile mode)
+   without width:0 layout problems. Toggled via body class in index.js. */
+body.classical-score-hidden #osmdCanvasDiv {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- playback bar (see PlaybackControls.js) ---------- */
+body.has-playback-bar {
+  padding-bottom: 72px; /* keep the end of the score above the bar */
+}
+#playbackBar {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #222;
+  border: 1px solid #d4d4d5;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+}
+#playbackBar .ui.button {
+  margin: 0;
+}
+#playbackBar .play-time {
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: center;
+}
+#playbackBar #play-seek {
+  width: 220px;
+}
+#playbackBar #play-tempo,
+#playbackBar #play-volume {
+  width: 90px;
+}
+#playbackBar .play-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+#playbackBar #play-tempo-value {
+  min-width: 36px;
+  font-variant-numeric: tabular-nums;
+}
+#playbackBar select {
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #c8c8c8;
+  background: white;
+}
+#playbackBar #play-status {
+  color: #666;
+}
+#playbackBar #play-status:empty {
+  display: none;
+}
+#play-mixer {
+  flex-basis: 100%;
+  max-height: 40vh;
+  overflow-y: auto;
+  border-top: 1px solid #e3e3e3;
+  padding-top: 6px;
+}
+.play-mixer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0;
+}
+.play-mixer-name {
+  min-width: 140px;
+  font-weight: 600;
+}
+body.dark-mode #playbackBar,
+#playbackBar.dark {
+  background: rgba(40, 40, 40, 0.97);
+  color: #eee;
+  border-color: #555;
+}
+@media (max-width: 700px) {
+  #playbackBar #play-seek {
+    width: 100%;
+    order: 10;
+  }
+  #playbackBar .play-group:has(#play-volume) {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   Music Score Studio theme: header, splash screen, footer, colors, fonts
+   © 2026 Falah.G.Salieh, Baghdad, Iraq
+   ===================================================================== */
+:root {
+  --site-ink: #15123a;
+  --site-ink-2: #241d5c;
+  --site-violet: #6d4aff;
+  --site-violet-2: #9b6bff;
+  --site-gold: #f6b93b;
+  --site-gold-2: #ffd77a;
+  --site-text: #1d1b2f;
+  --site-muted: #6b6886;
+  --site-header-height: 68px;
+  --site-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --site-font-display: "Playfair Display", Georgia, serif;
+
+  /* the demo's own controls pick up the new palette through its theme variables */
+  --theme-color-dark: #5a3fe0;
+  --theme-color-medium: #efebff;
+  --theme-color-light: #f7f5ff;
+  --theme-color-very-light: #fcfbff;
+  --theme-color-focus: #e1dafe;
+  --controls-border-color: #e4def7;
+  --thick-border-size: 1px;
+}
+
+body {
+  font-family: var(--site-font);
+  color: var(--site-text);
+  background: #fbfaff;
+}
+body .ui.button, body .ui.header, body h1, body h2, body h3, body h4,
+body select, body input, body button, #divControls, #playbackBar {
+  font-family: var(--site-font);
+}
+body .ui.button {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+body .ui.button:hover {
+  background-color: var(--theme-color-focus);
+  box-shadow: 0 2px 8px rgba(90, 63, 224, 0.18);
+}
+body .ui.button:active {
+  transform: translateY(1px);
+}
+#divControls h3.ui.header, #divControls .ui.header {
+  color: var(--site-ink-2);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* the old title bar is replaced by the site header */
+#topBar {
+  display: none !important;
+}
+
+/* ---------- header ---------- */
+#siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  min-height: var(--site-header-height);
+  padding: 8px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(109, 74, 255, 0.45) 0%, rgba(109, 74, 255, 0) 55%),
+    linear-gradient(100deg, var(--site-ink) 0%, var(--site-ink-2) 60%, #2f1f74 100%);
+  color: white;
+  border-bottom: 1px solid rgba(246, 185, 59, 0.35);
+  transition: box-shadow 0.3s;
+}
+#siteHeader.scrolled {
+  box-shadow: 0 6px 24px rgba(21, 18, 58, 0.35);
+}
+#siteHeader .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--site-gold) 0%, #ff8a3d 100%);
+  box-shadow: 0 4px 14px rgba(246, 185, 59, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  flex: none;
+}
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--site-ink);
+}
+.site-ready #siteHeader .brand-mark {
+  animation: brand-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+#siteHeader .brand:hover .brand-mark svg {
+  animation: note-bob 0.6s ease-in-out;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-title {
+  font-family: var(--site-font-display);
+  font-size: 1.45em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.brand-tagline {
+  font-size: 0.78em;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+/* letter animations: rise in once the splash is gone, then a gold glint sweeps across every few seconds */
+.letter {
+  display: inline-block;
+}
+.site-ready .brand-title .letter {
+  animation:
+    letter-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both calc(var(--i) * 35ms),
+    letter-glint 7s ease-in-out infinite calc(2s + var(--i) * 60ms);
+}
+#siteHeaderSlot {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.site-nav {
+  display: flex;
+  gap: 18px;
+}
+.site-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--site-gold);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.site-nav a:hover {
+  color: white;
+}
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* the sample picker, moved into the header */
+#siteHeader #selectSampleContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+#siteHeader #selectSampleTitle {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#siteHeader #selectSample {
+  width: auto !important;
+  min-width: 0;
+  max-width: 460px;
+  flex: 1 1 300px;
+  min-height: 0;
+  max-height: none;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-align: left;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+#siteHeader #selectSample:hover,
+#siteHeader #selectSample:focus {
+  border-color: var(--site-gold);
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+#siteHeader #selectSample option {
+  color: var(--site-text);
+  background: white;
+}
+#siteHeader #open-file-btn {
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  color: var(--site-ink);
+  background: linear-gradient(135deg, var(--site-gold-2) 0%, var(--site-gold) 100%);
+  box-shadow: 0 3px 12px rgba(246, 185, 59, 0.3);
+}
+#siteHeader #open-file-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 4px 16px rgba(246, 185, 59, 0.5);
+}
+
+/* desktop: fixed header, the controls sidebar starts below it */
+@media only screen and (min-width: 768px) {
+  #siteHeader {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: var(--site-header-height);
+    flex-wrap: nowrap;
+  }
+  body:not(.no-site-chrome) {
+    padding-top: var(--site-header-height);
+  }
+  body:not(.no-site-chrome) #divControls {
+    top: var(--site-header-height);
+    max-height: calc(100vh - var(--site-header-height));
+    box-shadow: 4px 0 18px rgba(21, 18, 58, 0.06);
+    border-top: none;
+  }
+  body:not(.no-site-chrome) #slideControlsButton {
+    top: calc(var(--site-header-height) + 12px);
+    border-radius: 0 8px 8px 0;
+  }
+  #osmdCanvasDiv {
+    padding-top: 12px;
+  }
+  #siteFooter {
+    margin-left: var(--desktop-divControls-width);
+    transition: margin-left 0.4s ease;
+  }
+  body.controls-collapsed #siteFooter {
+    margin-left: 0;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1100px) {
+  #siteHeader .brand-tagline, .site-nav, #siteHeader #selectSampleTitle {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  #siteHeaderSlot {
+    flex-basis: 100%;
+  }
+  .site-nav {
+    margin-left: auto;
+  }
+  .brand-title {
+    font-size: 1.2em;
+  }
+}
+
+/* ---------- footer ---------- */
+#siteFooter {
+  margin-top: 40px;
+  padding: 44px 32px 110px; /* room for the floating player bar */
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(109, 74, 255, 0.35) 0%, rgba(109, 74, 255, 0) 60%),
+    linear-gradient(180deg, var(--site-ink-2) 0%, var(--site-ink) 100%);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.6;
+}
+body.has-playback-bar:not(.no-site-chrome) {
+  padding-bottom: 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--site-font-display);
+  font-size: 1.4em;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  margin: 0;
+  max-width: 380px;
+}
+#siteFooter h4 {
+  margin: 4px 0 12px;
+  color: var(--site-gold);
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#siteFooter ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#siteFooter li {
+  margin-bottom: 6px;
+}
+#siteFooter a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 185, 59, 0.35);
+  transition: color 0.2s, border-color 0.2s;
+}
+#siteFooter a:hover {
+  color: var(--site-gold-2);
+  border-color: var(--site-gold);
+}
+.footer-bottom {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.footer-bottom p {
+  margin: 0;
+}
+.footer-bottom .copyright strong {
+  color: white;
+}
+.footer-bottom .powered {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.92em;
+}
+@media (max-width: 767px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+body.no-site-chrome #siteHeader,
+body.no-site-chrome #siteFooter,
+body.no-site-chrome #splash {
+  display: none;
+}
+
+/* ---------- player bar in the site colors ---------- */
+#playbackBar {
+  border: 1px solid #e4def7;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 34px rgba(21, 18, 58, 0.22);
+}
+#playbackBar #play-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, var(--site-violet-2), var(--site-violet));
+  box-shadow: 0 4px 14px rgba(109, 74, 255, 0.45);
+}
+#playbackBar #play-btn i {
+  margin: 0;
+}
+#playbackBar input[type="range"] {
+  accent-color: var(--site-violet);
+}
+#playbackBar #export-mp3-btn {
+  color: var(--site-ink);
+  border: none;
+  background: linear-gradient(135deg, var(--site-gold-2), var(--site-gold));
+}
+.splash-active #playbackBar {
+  opacity: 0;
+}
+#playbackBar {
+  transition: opacity 0.6s 0.3s;
+}
+
+/* ---------- splash screen ---------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(60% 60% at 50% 40%, #3a2a8f 0%, rgba(58, 42, 143, 0) 70%),
+    linear-gradient(160deg, #0f0c2e 0%, var(--site-ink) 50%, #1d1450 100%);
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+  cursor: pointer;
+}
+#splash.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+}
+.splash-active {
+  overflow: hidden;
+}
+.splash-glow {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(109, 74, 255, 0.0), rgba(109, 74, 255, 0.35), rgba(246, 185, 59, 0.25), rgba(109, 74, 255, 0.0));
+  filter: blur(60px);
+  animation: spin 14s linear infinite;
+}
+.splash-inner {
+  position: relative;
+  text-align: center;
+  padding: 24px;
+}
+.splash-logo {
+  width: 190px;
+  height: auto;
+  overflow: visible;
+}
+.splash-staff line {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.6;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: draw-line 0.9s ease forwards;
+}
+.splash-staff line:nth-child(2) { animation-delay: 0.08s; }
+.splash-staff line:nth-child(3) { animation-delay: 0.16s; }
+.splash-staff line:nth-child(4) { animation-delay: 0.24s; }
+.splash-staff line:nth-child(5) { animation-delay: 0.32s; }
+.splash-notes g {
+  fill: var(--site-gold);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation:
+    note-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    note-float 2.4s ease-in-out infinite 1.6s;
+}
+.splash-notes .n1 { animation-delay: 0.6s, 1.6s; }
+.splash-notes .n2 { animation-delay: 0.8s, 1.9s; }
+.splash-notes .n3 { animation-delay: 1.0s, 2.2s; }
+.splash-title {
+  margin: 18px 0 6px;
+  font-family: var(--site-font-display);
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.01em;
+}
+.splash-title .letter {
+  opacity: 0;
+  animation: letter-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards calc(0.5s + var(--i) * 45ms),
+    letter-glint 3.2s ease-in-out infinite calc(1.6s + var(--i) * 70ms);
+}
+.splash-subtitle {
+  margin: 0 0 26px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 1.2s;
+}
+.splash-progress {
+  width: 220px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.splash-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--site-violet-2), var(--site-gold));
+  animation: progress-slide 1.3s ease-in-out infinite;
+}
+.splash-status {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+.splash-copyright {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 1.4s;
+}
+
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes note-drop {
+  from { opacity: 0; transform: translateY(-26px) scale(0.6); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes note-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes note-bob {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+}
+@keyframes letter-rise {
+  from { opacity: 0; transform: translateY(0.5em) rotateX(60deg); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes letter-glint {
+  0%, 88%, 100% { color: inherit; text-shadow: none; }
+  92% { color: var(--site-gold-2); text-shadow: 0 0 14px rgba(246, 185, 59, 0.7); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes progress-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes brand-pop {
+  from { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash *, #siteHeader *, .letter {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ---------- "Instruments on page" and "Export images" (see ScoreTools.js) ---------- */
+#instrument-visibility-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 8px 8px;
+}
+.instrument-visibility-row > label {
+  font-weight: 600;
+  cursor: pointer;
+}
+.instrument-visibility-row input {
+  accent-color: var(--theme-color-dark);
+  cursor: pointer;
+}
+.instrument-visibility-staves {
+  display: flex;
+  gap: 12px;
+  margin: 2px 0 2px 22px;
+  font-size: 0.92em;
+  color: var(--site-muted);
+}
+.instrument-visibility-staves label {
+  cursor: pointer;
+}
+.instrument-visibility-actions,
+.image-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 4px 8px 8px;
+}
+.image-export-row select {
+  width: auto;
+  margin: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--controls-border-color);
+}
+.mute-hidden-label {
+  font-size: 0.92em;
+  cursor: pointer;
+}
+#png-export-status {
+  flex-basis: 100%;
+  font-size: 0.9em;
+  color: var(--site-muted);
+}
+#png-export-status:empty {
+  display: none;
+}
+
+/* =====================================================================
+   Score editor (see editor/ScoreEditor.js)
+   ===================================================================== */
+.site-nav {
+  align-items: center;
+}
+.nav-button {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font: 600 0.9em var(--site-font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--site-gold);
+}
+.nav-button.active {
+  background: var(--site-violet);
+  border-color: var(--site-violet-2);
+}
+.nav-button-gold {
+  color: var(--site-ink);
+  border: none;
+  background: linear-gradient(135deg, var(--site-gold-2), var(--site-gold));
+}
+.nav-button-gold:hover {
+  background: linear-gradient(135deg, #ffe39b, var(--site-gold));
+}
+@media only screen and (min-width: 768px) and (max-width: 1100px) {
+  .site-nav {
+    display: flex; /* keep the editor buttons; the plain links hide */
+  }
+  .site-nav a {
+    display: none;
+  }
+}
+
+#orchestraLink {
+  white-space: nowrap;
+}
+@media only screen and (max-width: 1500px) {
+  .site-nav #orchestraLink {
+    display: none; /* no room in the header: it's in the Tools menu */
+  }
+}
+
+#editorToolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e4def7;
+  box-shadow: 0 6px 18px rgba(21, 18, 58, 0.08);
+  font-family: var(--site-font);
+  font-size: 13px;
+}
+#editorToolbar[hidden] {
+  display: none;
+}
+@media only screen and (min-width: 768px) {
+  #editorToolbar {
+    position: fixed;
+    top: var(--site-header-height);
+    left: var(--desktop-divControls-width);
+    right: 0;
+    transition: left 0.4s ease;
+  }
+  body.controls-collapsed #editorToolbar {
+    left: 0;
+  }
+  body.editing #osmdCanvasDiv {
+    padding-top: calc(var(--editor-toolbar-height, 90px) + 12px);
+  }
+}
+.ed-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 10px;
+  border-right: 1px solid #ece8f8;
+}
+.ed-group:last-of-type {
+  border-right: none;
+}
+#editorToolbar button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid #e1dbf5;
+  border-radius: 7px;
+  background: #faf9ff;
+  color: var(--site-ink-2);
+  font: 600 13px var(--site-font);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+#editorToolbar button:hover:not(:disabled) {
+  background: var(--theme-color-focus);
+  border-color: var(--site-violet-2);
+}
+#editorToolbar button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#editorToolbar button.active {
+  background: var(--site-violet);
+  border-color: var(--site-violet);
+  color: white;
+}
+#editorToolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#editorToolbar .ed-step {
+  font-family: var(--site-font-display);
+  font-size: 14px;
+}
+#editorToolbar select {
+  width: auto;
+  height: 30px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #e1dbf5;
+  border-radius: 7px;
+  background: #faf9ff;
+  color: var(--site-ink-2);
+  font: 500 13px var(--site-font);
+}
+.ed-status {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--site-muted);
+  font-size: 12.5px;
+}
+#ed-selection {
+  color: var(--site-ink-2);
+  font-weight: 600;
+}
+#ed-message.error {
+  color: #c0392b;
+}
+
+/* the selected note: violet, with a soft box around it */
+g.mss-selected path,
+g.mss-selected rect,
+g.mss-selected ellipse,
+g.mss-selected text {
+  fill: var(--site-violet) !important;
+  stroke: var(--site-violet);
+}
+.editor-selection {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 8px;
+  background: rgba(109, 74, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(109, 74, 255, 0.55);
+  transition: left 0.12s, top 0.12s, width 0.12s, height 0.12s;
+}
+.editor-selection[hidden] {
+  display: none;
+}
+body.editing #osmdCanvasDiv {
+  cursor: crosshair;
+}
+
+/* dialogs */
+.editor-dialog {
+  width: min(680px, calc(100vw - 32px));
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(21, 18, 58, 0.35);
+  font-family: var(--site-font);
+  color: var(--site-text);
+}
+.editor-dialog::backdrop {
+  background: rgba(21, 18, 58, 0.55);
+  backdrop-filter: blur(3px);
+}
+.editor-dialog form {
+  padding: 22px 26px;
+}
+.editor-dialog h2 {
+  margin: 0 0 16px;
+  font-family: var(--site-font-display);
+  color: var(--site-ink-2);
+}
+.dlg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 16px;
+}
+.dlg-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--site-muted);
+}
+.editor-dialog input:not([type="checkbox"]),
+.editor-dialog select {
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid #ddd6f3;
+  border-radius: 8px;
+  font: 500 14px var(--site-font);
+  color: var(--site-text);
+  background: white;
+}
+.editor-dialog fieldset {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e4def7;
+  border-radius: 10px;
+}
+.editor-dialog legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--site-muted);
+  font-size: 0.85em;
+}
+.dlg-instruments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.92em;
+}
+.dlg-instruments input {
+  accent-color: var(--site-violet);
+}
+.dlg-note {
+  margin: 12px 0 0;
+  color: var(--site-muted);
+  font-size: 0.85em;
+}
+.dlg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.dlg-actions button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 1px solid #ddd6f3;
+  background: white;
+  font: 600 14px var(--site-font);
+  cursor: pointer;
+}
+.dlg-actions button.primary {
+  border: none;
+  color: white;
+  background: linear-gradient(135deg, var(--site-violet-2), var(--site-violet));
+  box-shadow: 0 4px 14px rgba(109, 74, 255, 0.35);
+}
+
+#playbackBar [hidden] {
+  display: none !important;
+}
+
+/* sections removed from the sidebar (kept in the page, hidden: the demo script still wires their controls) */
+.removed-section {
+  display: none !important;
+}
+
+/* editor: quarter-tone buttons, maqam picker and lyric field */
+#editorToolbar .ed-micro {
+  color: #b5541c;
+}
+#editorToolbar select[data-select="maqam"] {
+  max-width: 220px;
+}
+.ed-lyrics input {
+  width: 190px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid #e1dbf5;
+  border-radius: 7px;
+  background: #fffdf5;
+  font: 500 14px var(--site-font), "Geeza Pro", "Noto Naskh Arabic", "Arial", sans-serif;
+  color: var(--site-ink-2);
+}
+.ed-lyrics input:focus {
+  outline: none;
+  border-color: var(--site-gold);
+  box-shadow: 0 0 0 3px rgba(246, 185, 59, 0.25);
+}
+
+/* ---------- PDF / scan import (see PdfImport.js) ---------- */
+#siteHeader #open-pdf-btn,
+#siteHeader #show-original-btn {
+  height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  white-space: nowrap;
+}
+#siteHeader #open-pdf-btn:hover,
+#siteHeader #show-original-btn:hover {
+  border-color: var(--site-gold);
+  background: rgba(255, 255, 255, 0.18);
+}
+#siteHeader [hidden] {
+  display: none !important;
+}
+.pdf-dialog-body {
+  padding: 22px 26px;
+}
+.pdf-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pdf-head h2 {
+  margin: 0 0 4px;
+}
+.pdf-file {
+  margin: 0 0 14px;
+  color: var(--site-muted);
+  font-size: 0.9em;
+}
+.pdf-engine-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f1eefb;
+  color: var(--site-muted);
+}
+.pdf-engine-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pdf-engine-badge[data-state="online"] {
+  background: #e9f7ef;
+  color: #1e7e46;
+}
+.pdf-engine-badge[data-state="offline"] {
+  background: #fdecea;
+  color: #b03a2e;
+}
+.pdf-steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f6f4fd;
+}
+.pdf-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--site-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.pdf-step-num {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e4def8;
+  color: var(--site-ink-2);
+  font-size: 11px;
+}
+.pdf-step.active {
+  background: #fff;
+  color: var(--site-violet);
+  box-shadow: 0 1px 4px rgba(21, 18, 58, 0.08);
+}
+.pdf-step.active .pdf-step-num {
+  background: var(--site-violet);
+  color: #fff;
+}
+.pdf-step.done {
+  color: #1e7e46;
+}
+.pdf-step.done .pdf-step-num {
+  background: #1e7e46;
+  color: #fff;
+}
+.pdf-connect,
+.pdf-publish-box {
+  margin: 10px 0 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e1dbf5;
+  background: #faf9fe;
+}
+.pdf-connect[hidden],
+.pdf-publish-box[hidden] {
+  display: none;
+}
+.pdf-connect-title,
+.pdf-publish-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--site-ink);
+}
+.pdf-connect-desc,
+.pdf-publish-desc {
+  margin: 0 0 10px;
+  color: var(--site-muted);
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.pdf-cmd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #1e1b3a;
+  color: #f4f2ff;
+}
+.pdf-cmd-row code {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: inherit;
+  background: transparent;
+}
+.pdf-url-row label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--site-ink-2);
+}
+.pdf-url-controls {
+  display: flex;
+  gap: 8px;
+}
+.pdf-url-controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #d5cef0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--site-ink);
+  background: #fff;
+}
+.pdf-mini-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid #d5cef0;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--site-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pdf-mini-btn.primary {
+  border-color: var(--site-violet);
+  background: var(--site-violet);
+  color: #fff;
+}
+.pdf-connect-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--site-muted);
+  line-height: 1.45;
+}
+.pdf-publish-box {
+  border-color: #cde8d8;
+  background: #f2fbf6;
+}
+.pdf-progress {
+  height: 6px;
+  border-radius: 6px;
+  background: #efebff;
+  overflow: hidden;
+}
+.pdf-progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--site-violet-2), var(--site-gold));
+  animation: progress-slide 1.4s ease-in-out infinite;
+}
+.pdf-progress[hidden] {
+  display: none;
+}
+.pdf-status {
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: var(--site-ink-2);
+}
+.pdf-status.error {
+  color: #b03a2e;
+  font-weight: 500;
+}
+.pdf-log {
+  min-height: 0;
+  max-height: 110px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #f6f4fd;
+  color: var(--site-muted);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+}
+.pdf-log:empty {
+  display: none;
+}
+.pdf-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #6b5414;
+  font-size: 0.9em;
+}
+.pdf-movement {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.pdf-movement select {
+  width: auto !important;
+}
+
+/* the original next to the score */
+#pdfPanel {
+  position: fixed;
+  z-index: 45;
+  top: var(--site-header-height);
+  right: 0;
+  bottom: 0;
+  width: 38vw;
+  display: flex;
+  flex-direction: column;
+  background: #f4f2fa;
+  border-left: 1px solid #e1dbf5;
+  box-shadow: -8px 0 24px rgba(21, 18, 58, 0.12);
+}
+#pdfPanel[hidden] {
+  display: none;
+}
+.pdf-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--site-ink-2);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pdf-panel-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-panel-close {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pdf-panel-view {
+  flex: 1;
+  overflow: auto;
+}
+.pdf-panel-view iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.pdf-panel-view img {
+  width: 100%;
+  display: block;
+}
+body.has-pdf-panel #osmdCanvasDiv,
+body.has-pdf-panel #siteFooter {
+  margin-right: 38vw;
+}
+body.has-pdf-panel #editorToolbar {
+  right: 38vw;
+}
+
+/* =====================================================================
+   Header tools (see HeaderTools.js): the sidebar's controls live in the header
+   ===================================================================== */
+body.no-sidebar {
+  --desktop-divControls-width: 0px;
+}
+body.no-sidebar #divControls,
+body.no-sidebar #slideControlsButton {
+  display: none !important;
+}
+
+/* zoom: − 100% + */
+#siteHeader .hdr-zoom {
+  display: inline-flex !important;
+  align-items: center;
+  height: 34px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+#siteHeader .hdr-zoom .ui.button {
+  height: 32px;
+  min-width: 32px;
+  margin: 0;
+  padding: 0 9px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  box-shadow: none;
+}
+#siteHeader .hdr-zoom .ui.button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+#siteHeader .hdr-zoom #zoom-out-btn { order: 1; }
+#siteHeader .hdr-zoom #zoom-str-portrait { order: 2; }
+#siteHeader .hdr-zoom #zoom-in-btn { order: 3; }
+#siteHeader .hdr-zoom #zoom-str-portrait {
+  display: block !important;
+  min-width: 46px;
+  padding: 0 4px;
+  color: white;
+  font: 600 0.85em var(--site-font);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tools menu */
+.tools-menu {
+  position: relative;
+}
+#tools-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#tools-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.4s ease;
+}
+#tools-btn.active svg {
+  transform: rotate(60deg);
+}
+#tools-btn .caret {
+  font-size: 0.75em;
+  opacity: 0.8;
+}
+#toolsPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: 360px;
+  max-height: calc(100vh - var(--site-header-height) - 30px);
+  overflow-y: auto;
+  padding: 6px 0;
+  border: 1px solid #e4def7;
+  border-radius: 14px;
+  background: white;
+  color: var(--site-text);
+  box-shadow: 0 18px 48px rgba(21, 18, 58, 0.28);
+  font-family: var(--site-font);
+  font-size: 13.5px;
+  animation: tools-pop 0.18s ease-out;
+  transform-origin: top right;
+}
+#toolsPanel[hidden] {
+  display: none;
+}
+#toolsPanel::before { /* the little arrow to the button */
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 34px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-left: 1px solid #e4def7;
+  border-top: 1px solid #e4def7;
+  transform: rotate(45deg);
+}
+@keyframes tools-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.tools-section {
+  padding: 10px 16px 12px;
+}
+.tools-section + .tools-section {
+  border-top: 1px solid #f0ecfb;
+}
+.tools-section h4 {
+  margin: 0 0 8px;
+  color: var(--site-violet);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+}
+.tools-row > span:first-child,
+.tools-row > label {
+  color: var(--site-muted);
+  font-weight: 500;
+}
+.tools-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+#toolsPanel .collapsibleContent {
+  display: block !important; /* the demo hides these in its portrait layout */
+}
+#toolsPanel .image-export-row {
+  display: flex !important;
+  margin: 0;
+  justify-content: flex-end;
+}
+#toolsPanel select {
+  width: auto !important;
+  min-width: 130px;
+  height: 32px;
+  margin: 0 !important;
+  padding: 0 8px;
+  border: 1px solid #ddd6f3;
+  border-radius: 8px;
+  background: white;
+  font: 500 13px var(--site-font);
+  visibility: visible !important;
+}
+#toolsPanel .ui.button {
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#toolsPanel [data-slot="instruments"] #instrument-visibility-list {
+  margin: 0 0 8px;
+}
+#toolsPanel .instrument-visibility-actions {
+  margin: 0;
+  justify-content: space-between;
+}
+#toolsPanel #png-export-status {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+/* header layout with the new items */
+#siteHeader .site-nav {
+  gap: 10px;
+}
+@media only screen and (min-width: 768px) and (max-width: 1420px) {
+  #siteHeader #selectSampleTitle {
+    display: none;
+  }
+  #siteHeader .site-nav a {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  #siteHeader .site-nav {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  #toolsPanel {
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 70vh;
+  }
+  #toolsPanel::before {
+    display: none;
+  }
+}
+#siteHeader .hdr-zoom #zoom-str-portrait {
+  font-size: 13px !important;
+  line-height: 32px;
+  height: 32px;
+}
+#siteHeader .hdr-zoom .ui.button i,
+#siteHeader .hdr-zoom .ui.button .icon {
+  color: white !important;
+  margin: 0 !important;
+}
+/* the sample picker and its buttons stay on one line; the menu shrinks instead */
+@media only screen and (min-width: 768px) {
+  #siteHeader #selectSampleContainer {
+    flex-wrap: nowrap;
+  }
+  #siteHeader #selectSample {
+    flex: 1 1 220px;
+    min-width: 140px;
+  }
+  #siteHeader #open-file-btn,
+  #siteHeader #open-pdf-btn,
+  #siteHeader #show-original-btn {
+    flex: none;
+  }
+  #siteHeaderSlot {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+#siteHeader #selectSample {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* narrower windows: first the name makes room (the logo stays), then the score buttons get a row of their own.
+   The "original" button of an imported PDF needs about 140px more. */
+@media only screen and (min-width: 1081px) and (max-width: 1240px) {
+  #siteHeader .brand-text {
+    display: none;
+  }
+}
+@media only screen and (min-width: 1221px) and (max-width: 1560px) {
+  #siteHeader:has(#show-original-btn:not([hidden])) .brand-text {
+    display: none;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1080px) {
+  body {
+    --site-header-height: 116px;
+  }
+  body #siteHeader {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  body #siteHeader .site-nav {
+    margin-left: auto;
+  }
+  body #siteHeaderSlot {
+    order: 1;
+    flex: 1 0 100%;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1220px) {
+  body:has(#show-original-btn:not([hidden])) {
+    --site-header-height: 116px;
+  }
+  body:has(#show-original-btn:not([hidden])) #siteHeader {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  body:has(#show-original-btn:not([hidden])) #siteHeader .site-nav {
+    margin-left: auto;
+  }
+  body:has(#show-original-btn:not([hidden])) #siteHeaderSlot {
+    order: 1;
+    flex: 1 0 100%;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 860px) {
+  #siteHeader .brand-text {
+    display: none;
+  }
+}
+#toolsPanel .tools-slot[data-slot="instruments"] {
+  display: block;
+}
+#toolsPanel .tools-slot[data-slot="instruments"] #instrument-visibility-list {
+  display: grid;
+  gap: 4px;
+}
+
+/* the Tools panel at page level (HeaderTools.js places it under the button) */
+body > #toolsPanel {
+  position: fixed;
+  z-index: 1500;
+}
+@media (max-width: 767px) {
+  body > #toolsPanel {
+    top: auto !important;
+    right: 0 !important;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 78vh;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: 14px;
+    box-shadow: 0 -12px 40px rgba(21, 18, 58, 0.3);
+    animation: tools-sheet 0.22s ease-out;
+  }
+  @keyframes tools-sheet {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+/* =====================================================================
+   A4 paper pages (page formats; body.paged-layout is set in index.js)
+   ===================================================================== */
+body.paged-layout {
+  --paper-width: 900px;
+  background: #ebe8f4;
+}
+body.paged-layout #osmdCanvasDiv {
+  box-sizing: border-box;
+  width: min(var(--paper-width), calc(100vw - 32px));
+  margin: 28px auto 0 !important;
+  counter-reset: page;
+}
+body.paged-layout #osmdCanvasDiv > div[id^="osmdCanvasPage"] {
+  margin: 0 auto 44px;
+  background: white;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(21, 18, 58, 0.08), 0 14px 36px rgba(21, 18, 58, 0.14);
+  counter-increment: page;
+}
+body.paged-layout #osmdCanvasDiv > div[id^="osmdCanvasPage"]::after {
+  content: "Page " counter(page);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -28px;
+  text-align: center;
+  color: var(--site-muted);
+  font: 500 12px var(--site-font);
+  letter-spacing: 0.06em;
+}
+/* the original PDF panel: the paper moves left of it */
+body.paged-layout.has-pdf-panel #osmdCanvasDiv {
+  width: min(var(--paper-width), calc(62vw - 40px));
+  margin: 28px calc(38vw + 20px) 0 auto !important;
+}
+@media (max-width: 767px) {
+  body.paged-layout #osmdCanvasDiv {
+    width: calc(100vw - 16px);
+    margin-top: 12px !important;
+  }
+}

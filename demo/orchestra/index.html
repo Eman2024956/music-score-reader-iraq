@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"<% if (htmlWebpackPlugin.options.standalone) { %> data-standalone<% } %>>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta name="description" content="PDF parts on the stand: concert programme, pencil marks, shared bowings and called bars.">
+    <meta name="copyright" content="© 2026 Falah.G.Salieh, Baghdad, Iraq">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./orchestra/orchestra.css"/>
+</head>
+<body>
+<header id="top">
+    <a class="brand" href="./" data-t-label="backToStudio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6v14.2A5 5 0 1 0 14 24V11l11-3v9.2A5 5 0 1 0 27 21V3z"/></svg>
+    </a>
+    <button type="button" id="panelButton" class="icon" data-t-label="panel" aria-controls="panel"></button>
+    <div class="piece-nav">
+        <button type="button" id="previousPiece" class="icon" data-t-label="previousPiece"></button>
+        <div class="now"><strong id="nowTitle"></strong><span id="nowDetail"></span></div>
+        <button type="button" id="nextPiece" class="icon" data-t-label="nextPiece"></button>
+    </div>
+    <label class="field-inline"><span data-t="part"></span><select id="partSelect"></select></label>
+    <form id="goForm" class="field-inline"><label for="goBar" data-t="goToBar"></label><input id="goBar" type="number" data-t-placeholder="bar" inputmode="numeric" min="0" max="9999"></form>
+    <button type="button" id="callButton" class="call-button" hidden></button>
+    <span class="spacer"></span>
+    <button type="button" id="seatButton" class="seat" data-t-label="changeSeat"><i class="dot"></i><span id="seatText"></span></button>
+    <button type="button" id="languageButton" class="text-button"></button>
+</header>
+
+<main>
+    <aside id="panel">
+        <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-tab="control" data-t="control"></button>
+            <button type="button" role="tab" data-tab="programme" data-t="programme"></button>
+            <button type="button" role="tab" data-tab="notes" data-t="notes"></button>
+            <button type="button" role="tab" data-tab="players" data-t="players"></button>
+        </div>
+        <section id="tab-control" role="tabpanel" hidden></section>
+        <section id="tab-programme" role="tabpanel">
+            <ol id="programmeList"></ol>
+            <p id="programmeTotal"></p>
+            <div class="row"><button type="button" id="addPiece" class="primary" data-t="addPiece"></button><button type="button" id="addBreak" data-t="addBreak"></button></div>
+        </section>
+        <section id="tab-notes" role="tabpanel">
+            <label class="check"><input type="checkbox" id="showShared" checked><span data-t="sharedMarks"></span></label>
+            <div id="instructions"></div>
+            <ul id="notesList"></ul>
+        </section>
+        <section id="tab-players" role="tabpanel">
+            <p id="playersCount"></p>
+            <ul id="playersList"></ul>
+            <div id="addresses"></div>
+        </section>
+    </aside>
+
+    <div id="stand">
+        <div id="callCard" role="alert" hidden></div>
+        <div id="sheet">
+        <div id="scroller" dir="ltr" tabindex="0"></div>
+        <div id="empty" hidden></div>
+        <div id="toasts" role="status" aria-live="polite"></div>
+        <button type="button" id="leaveStage" data-t="leaveStage"></button>
+        <div id="viewTools">
+            <button type="button" class="icon" id="zoomOut" data-t-label="zoomOut"></button>
+            <button type="button" class="icon" id="zoomIn" data-t-label="zoomIn"></button>
+            <button type="button" class="icon" id="fitWidth" data-t-label="fitWidth"></button>
+            <button type="button" class="icon" id="fitPage" data-t-label="fitPage"></button>
+            <button type="button" class="icon" id="barsButton" data-t-label="barNumbers"></button>
+            <button type="button" class="icon" id="exportButton" data-t-label="exportPdf"></button>
+            <button type="button" class="icon" id="stageButton" data-t-label="stage"></button>
+        </div>
+        </div>
+        <div id="dock">
+            <div id="tray"></div>
+            <div id="toolbar">
+                <div id="tools" role="toolbar"></div>
+                <div id="colors" role="radiogroup" data-t-label="color"></div>
+                <label class="field-inline" id="audienceField"><span data-t="writeFor"></span><select id="audience"></select></label>
+                <button type="button" id="shareMine" data-t="shareMine"></button>
+                <button type="button" id="undo" class="icon" data-t-label="undo"></button>
+                <button type="button" id="redo" class="icon" data-t-label="redo"></button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<dialog id="seatDialog"><form method="dialog" id="seatForm">
+    <h2 data-t="joinTitle"></h2>
+    <p data-t="joinText"></p>
+    <label><span data-t="yourName"></span><input name="name" required maxlength="60" autocomplete="name"></label>
+    <fieldset><legend data-t="chair"></legend>
+        <div class="segments">
+            <label><input type="radio" name="chair" value="conductor"><span data-t="conductor"></span></label>
+            <label><input type="radio" name="chair" value="leader"><span data-t="leader"></span></label>
+            <label><input type="radio" name="chair" value="player" checked><span data-t="player"></span></label>
+        </div>
+    </fieldset>
+    <label id="sectionField"><span data-t="section"></span><select name="section"></select></label>
+    <label><span data-t="roomCode"></span><input name="room" required maxlength="40" dir="ltr" autocapitalize="none" autocomplete="off"></label>
+    <p class="hint" data-t="roomHint"></p>
+    <div class="row end"><button type="button" class="cancel" data-t="cancel"></button><button type="submit" class="primary" data-t="join"></button></div>
+</form></dialog>
+
+<dialog id="pieceDialog"><form method="dialog" id="pieceForm">
+    <h2 id="pieceHeading"></h2>
+    <label><span data-t="pieceTitle"></span><input name="title" required maxlength="200" dir="auto"></label>
+    <div class="columns">
+        <label><span data-t="composer"></span><input name="composer" maxlength="200" dir="auto"></label>
+        <label><span data-t="minutes"></span><input name="minutes" type="number" min="0" max="600" step="0.5" value="0"></label>
+    </div>
+    <div id="partsField">
+        <span class="label" data-t="parts"></span>
+        <ul id="partRows"></ul>
+        <button type="button" id="chooseFiles" data-t="chooseFiles"></button>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+    <p id="pieceError" class="error" role="alert"></p>
+    <div class="row end"><button type="button" class="cancel" data-t="cancel"></button><button type="submit" class="primary" id="pieceSave" data-t="save"></button></div>
+</form></dialog>
+
+</body>
+</html>

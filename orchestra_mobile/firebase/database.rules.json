@@ -1,0 +1,335 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "codes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || root.child('orchestras/'+data.val()+'/members/'+auth.uid+'/chair').val() == 'conductor') && (!newData.exists() || root.child('orchestras/'+newData.val()+'/members/'+auth.uid+'/chair').val() == 'conductor' || newData.parent().parent().child('orchestras/'+newData.val()+'/info/owner').val() == auth.uid)",
+        ".validate": "newData.isString() && $code.matches(/^[A-Z0-9]{8}$/)"
+      }
+    },
+    "orchestras": {
+      "$o": {
+        ".read": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && data.child('info/owner').val() == auth.uid",
+        "info": {
+          ".write": "auth != null && newData.exists() && (!data.exists() && auth.token.email != null && newData.child('owner').val() == auth.uid || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && newData.child('owner').val() == data.child('owner').val())",
+          ".validate": "newData.hasChildren(['name', 'owner', 'code'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "owner": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{8}$/)"
+          },
+          "at": {
+            ".validate": "newData.val() <= now + 600000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "members": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && (auth.uid == $uid && !data.exists() && newData.child('chair').val() == 'conductor' && newData.parent().parent().child('info/owner').val() == auth.uid && !root.child('orchestras/'+$o+'/info').exists() || auth.uid == $uid && !data.exists() && newData.child('chair').val() == 'player' && newData.child('code').val() == root.child('orchestras/'+$o+'/info/code').val() || auth.uid == $uid && data.exists() && newData.exists() && newData.child('chair').val() == data.child('chair').val() && (data.child('chair').val() != 'leader' || newData.child('section').val() == data.child('section').val()) || auth.uid == $uid && !newData.exists() && root.child('orchestras/'+$o+'/info/owner').val() != $uid || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && data.exists() && root.child('orchestras/'+$o+'/info/owner').val() != $uid)",
+            ".validate": "newData.hasChildren(['name', 'chair', 'section'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "chair": {
+              ".validate": "newData.val().matches(/^(conductor|leader|player)$/)"
+            },
+            "section": {
+              ".validate": "newData.val().matches(/^[a-z0-9]{2,20}$/)"
+            },
+            "code": {
+              ".validate": "newData.isString() && newData.val().length <= 8"
+            },
+            "at": {
+              ".validate": "newData.val() <= now + 600000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "seen": {
+          "$uid": {
+            ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && auth.uid == $uid",
+            ".validate": "newData.val() == now"
+          }
+        },
+        "pieces": {
+          "$p": {
+            ".write": "auth != null && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader')",
+            ".validate": "newData.hasChildren(['kind', 'pos'])",
+            "kind": {
+              ".validate": "newData.val().matches(/^(piece|break)$/)"
+            },
+            "title": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "composer": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "minutes": {
+              ".validate": "newData.isNumber()"
+            },
+            "pos": {
+              ".validate": "newData.isNumber()"
+            },
+            "removed": {
+              ".validate": "newData.isBoolean()"
+            },
+            "parts": {
+              "$q": {
+                ".validate": "newData.hasChildren(['kind', 'fileId'])",
+                "kind": {
+                  ".validate": "newData.isString() && newData.val().length <= 20"
+                },
+                "fileId": {
+                  ".validate": "newData.isString() && newData.val().length <= 40"
+                },
+                "fileName": {
+                  ".validate": "newData.isString() && newData.val().length <= 300"
+                },
+                "removed": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "n": {
+                  ".validate": "newData.isNumber()"
+                },
+                "bars": {
+                  ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && !data.exists() && data.parent().child('fileId').exists()",
+                  ".validate": "newData.isString() && newData.val().length <= 1000000"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "marks": {
+          "$m": {
+            ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && (!data.exists() || data.child('by').val() == auth.uid || (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && data.child('audience').val() != 'me' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader' && (data.child('audience').val() == root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() || root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() == 'violin1' && data.child('audience').val() == 'strings'))) && (!newData.exists() || (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && newData.child('audience').val() != 'me' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader' && (newData.child('audience').val() == root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() || root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() == 'violin1' && newData.child('audience').val() == 'strings')) && newData.child('by').val() == (data.exists() ? data.child('by').val() : auth.uid))",
+            ".validate": "newData.hasChildren(['by', 'audience', 'data'])",
+            "by": {
+              ".validate": "newData.isString() && newData.val().length <= 128"
+            },
+            "audience": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "data": {
+              ".validate": "newData.isString() && newData.val().length <= 300000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "call": {
+          ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && (!data.exists() || newData.exists() || data.child('by').val() == auth.uid || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor') && (!newData.exists() ? (data.child('by').val() == auth.uid || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor') : newData.child('by').val() == auth.uid && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && newData.child('audience').val() != 'me' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader' && (newData.child('audience').val() == root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() || root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() == 'violin1' && newData.child('audience').val() == 'strings')) && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || newData.child('kind').val() == 'bar'))",
+          ".validate": "newData.hasChildren(['id', 'kind', 'by', 'audience', 'pieceId', 'at'])",
+          "id": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "kind": {
+            ".validate": "newData.val().matches(/^(bar|start|stop|resume|passage|note|piece)$/)"
+          },
+          "by": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "who": {
+            ".validate": "newData.isString() && newData.val().length <= 600"
+          },
+          "audience": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "pieceId": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "bar": {
+            ".validate": "newData.isNumber()"
+          },
+          "toBar": {
+            ".validate": "newData.isNumber()"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "acks": {
+            "$uid": {
+              ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && auth.uid == $uid && data.parent().parent().child('id').exists()",
+              ".validate": "newData.val() == true"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "passage": {
+          ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor'",
+          ".validate": "newData.hasChildren(['id', 'kind', 'by', 'audience', 'pieceId', 'at'])",
+          "id": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "kind": {
+            ".validate": "newData.val().matches(/^(bar|start|stop|resume|passage|note|piece)$/)"
+          },
+          "by": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "who": {
+            ".validate": "newData.isString() && newData.val().length <= 600"
+          },
+          "audience": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "pieceId": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "bar": {
+            ".validate": "newData.isNumber()"
+          },
+          "toBar": {
+            ".validate": "newData.isNumber()"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "log": {
+          "$c": {
+            ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists() && (!data.exists() || newData.exists() || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor') && (!newData.exists() ? (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor') : newData.child('by').val() == auth.uid && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' && newData.child('audience').val() != 'me' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader' && (newData.child('audience').val() == root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() || root.child('orchestras/'+$o+'/members/'+auth.uid+'/section').val() == 'violin1' && newData.child('audience').val() == 'strings')) && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || newData.child('kind').val() == 'bar'))",
+            ".validate": "newData.hasChildren(['id', 'kind', 'by', 'audience', 'pieceId', 'at'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "kind": {
+              ".validate": "newData.val().matches(/^(bar|start|stop|resume|passage|note|piece)$/)"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length <= 128"
+            },
+            "who": {
+              ".validate": "newData.isString() && newData.val().length <= 600"
+            },
+            "audience": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "pieceId": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "bar": {
+              ".validate": "newData.isNumber()"
+            },
+            "toBar": {
+              ".validate": "newData.isNumber()"
+            },
+            "message": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "current": {
+          ".write": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor'",
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "files": {
+      "$o": {
+        ".read": "auth != null && root.child('orchestras/'+$o+'/members/'+auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && root.child('orchestras/'+$o+'/info/owner').val() == auth.uid",
+        "$f": {
+          ".write": "auth != null && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader') && !data.exists()",
+          ".validate": "$f.matches(/^[a-f0-9]{24}$/)",
+          "meta": {
+            ".write": "auth != null && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader') && !data.exists()",
+            "size": {
+              ".validate": "newData.isNumber() && newData.val() <= 26214400"
+            },
+            "chunks": {
+              ".validate": "newData.isNumber() && newData.val() <= 40"
+            },
+            "by": {
+              ".validate": "newData.val() == auth.uid"
+            },
+            "at": {
+              ".validate": "newData.val() <= now + 600000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$c": {
+            ".write": "auth != null && (root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'conductor' || root.child('orchestras/'+$o+'/members/'+auth.uid+'/chair').val() == 'leader') && !data.exists() && !data.parent().child('meta').exists()",
+            ".validate": "$c.matches(/^c[0-9]{1,2}$/) && newData.isString() && newData.val().length <= 1100000"
+          }
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && auth.token.email != null",
+        "$o": {
+          ".validate": "$o.matches(/^[a-f0-9]{24}$/) && newData.isString() && newData.val().length <= 80"
+        }
+      }
+    },
+    "deletionRequests": {
+      "$r": {
+        ".write": "auth != null && !data.exists() && newData.exists()",
+        ".validate": "$r.matches(/^[a-f0-9]{24}$/) && newData.hasChildren(['contact', 'message', 'at'])",
+        "contact": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 200"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+        },
+        "orchestra": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 80"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 2000"
+        },
+        "language": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 5"
+        },
+        "at": {
+          ".validate": "newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

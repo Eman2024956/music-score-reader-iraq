@@ -1,0 +1,20 @@
+{
+  "scores": [
+    {
+      "file": "a-thousand-years.musicxml",
+      "title": "A THOUSAND YEARS",
+      "composer": "CHRISTINA PERRI and DAVID HODGES",
+      "source": "Christina Perri - A Thousand Years.pdf",
+      "added": "2026-12-20",
+      "publish": false,
+      "note": "Copyrighted (© 2011 Miss Perri Lane Publishing / 12:06 Publishing / Summit Entertainment): personal use on this computer only."
+    },
+    {
+      "file": "ode-to-joy-piano-for-kids.musicxml",
+      "title": "Ode to joy (Piano for kids)",
+      "composer": "Ludwig van Beethoven",
+      "source": "1.pdf",
+      "added": "2026-12-20"
+    }
+  ]
+}

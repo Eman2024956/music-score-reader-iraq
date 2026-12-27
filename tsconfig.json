@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "esModuleInterop": true,
+    "module": "commonjs",
+    "noUnusedLocals": true,
+    "outDir": "build/dist",
+    "declaration": true,
+    "sourceMap": true,
+    "strict": false,
+    "strictPropertyInitialization": false,
+    "types": ["vitest/globals", "node"],
+  },
+  "include": ["./test/", "./src"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "demo",
+    "build",
+    "./src/VexFlowPatch/"
+  ]
+}
